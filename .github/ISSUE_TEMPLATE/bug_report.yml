@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Found a security problem? Please report it privately instead (see SECURITY.md)."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Smallest code that shows it
+      description: Remove your keys and any customer data.
+      render: ts
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version
+      placeholder: "e.g. Next.js 16 Edge runtime, Cloudflare Workers, Node 22.12, Bun 1.3"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: razorpay-edge version
+    validations:
+      required: true

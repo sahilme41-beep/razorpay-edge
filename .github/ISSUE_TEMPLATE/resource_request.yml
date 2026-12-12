@@ -1,0 +1,22 @@
+name: Missing endpoint or resource
+description: A Razorpay API you want a typed method for
+labels: [enhancement]
+body:
+  - type: input
+    id: endpoint
+    attributes:
+      label: Endpoint
+      placeholder: "e.g. POST /v1/invoices"
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Link to Razorpay's API reference
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to add it yourself?
+      description: CONTRIBUTING.md walks through it step by step.
+      options:
+        - label: Yes, I'd like to open a pull request for this

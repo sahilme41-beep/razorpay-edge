@@ -1,0 +1,64 @@
+{
+  "name": "razorpay-edge",
+  "version": "0.1.0",
+  "description": "Typed, zero-dependency Razorpay client built on fetch and Web Crypto. Runs on Next.js Edge, Cloudflare Workers, Vercel, Bun, Deno and Node.",
+  "keywords": [
+    "razorpay",
+    "payments",
+    "payment-gateway",
+    "india",
+    "upi",
+    "webhooks",
+    "edge",
+    "cloudflare-workers",
+    "nextjs",
+    "vercel",
+    "bun",
+    "deno",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "sahilme41-beep",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sahilme41-beep/razorpay-edge.git"
+  },
+  "homepage": "https://github.com/sahilme41-beep/razorpay-edge#readme",
+  "bugs": "https://github.com/sahilme41-beep/razorpay-edge/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node test/smoke.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run smoke",
+    "prepublishOnly": "npm run check",
+    "test:live": "npm run build && node test/live.mjs",
+    "test:workerd": "npm run build && node test/workerd.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "razorpay": "^2.9.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
