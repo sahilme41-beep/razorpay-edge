@@ -7,6 +7,8 @@ import {
   verifyWebhookSignature,
   type Payment,
   type RazorpayWebhookEvent,
+  type Settlement,
+  type SettlementWebhookEvent,
 } from "../src/index.js";
 import { hmacSha256Hex } from "../src/crypto.js";
 import { randomHex } from "./helpers.js";
@@ -80,6 +82,37 @@ describe("constructWebhookEvent", () => {
     } else {
       throw new Error("expected payment.captured");
     }
+  });
+
+  it("narrows settlement.processed to its settlement entity", async () => {
+    const settlement = {
+      entity: "event",
+      account_id: "acc_test",
+      event: "settlement.processed",
+      contains: ["settlement"],
+      payload: {
+        settlement: {
+          entity: {
+            id: "setl_test",
+            entity: "settlement",
+            amount: 1524,
+            status: "processed",
+            fees: 12,
+            tax: 2,
+            utr: "TEST12345",
+            created_at: 1767225600,
+          },
+        },
+      },
+      created_at: 1767225660,
+    } satisfies SettlementWebhookEvent;
+    const raw = JSON.stringify(settlement);
+    const parsed = await constructWebhookEvent(raw, await hmacSha256Hex(secret, raw), secret);
+
+    if (parsed.event !== "settlement.processed") throw new Error("expected settlement.processed");
+    expectTypeOf(parsed).toEqualTypeOf<SettlementWebhookEvent>();
+    expectTypeOf(parsed.payload.settlement.entity).toEqualTypeOf<Settlement>();
+    expect(parsed.payload.settlement.entity).toEqual(settlement.payload.settlement.entity);
   });
 
   it("parses a byte body too", async () => {

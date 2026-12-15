@@ -18,7 +18,8 @@ What's covered today is listed in the [README](./README.md#api). Everything belo
 
 ## Webhooks
 
-- [ ] Types for `invoice.*`, `dispute.*`, `settlement.processed`, `qr_code.*`, `virtual_account.*`, `transfer.*` events ([#7](https://github.com/sahilme41-beep/razorpay-edge/issues/7))
+- [x] Type for [`settlement.processed`](https://razorpay.com/docs/webhooks/settlements/)
+- [ ] Types for `invoice.*`, `dispute.*`, `qr_code.*`, `virtual_account.*`, `transfer.*` events ([#7](https://github.com/sahilme41-beep/razorpay-edge/issues/7))
 - [ ] A helper that rejects events older than N minutes (replay protection) ([#15](https://github.com/sahilme41-beep/razorpay-edge/issues/15))
 
 ## Developer experience

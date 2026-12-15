@@ -1,6 +1,6 @@
 import { toBytes, verifyHmacSha256Hex, type BinaryLike } from "./crypto.js";
 import { RazorpaySignatureError } from "./errors.js";
-import type { Order, Payment, PaymentLink, Refund, Subscription } from "./types.js";
+import type { Order, Payment, PaymentLink, Refund, Settlement, Subscription } from "./types.js";
 
 interface Wrapped<T> {
   entity: T;
@@ -46,17 +46,20 @@ export type PaymentLinkWebhookEvent = BaseEvent<
   { payment_link: Wrapped<PaymentLink>; payment?: Wrapped<Payment>; order?: Wrapped<Order> }
 >;
 
+export type SettlementWebhookEvent = BaseEvent<"settlement.processed", { settlement: Wrapped<Settlement> }>;
+
 /**
  * Every webhook event this package has types for. Switch on `event.event` and
  * TypeScript narrows `event.payload` for you. Razorpay sends other events too
- * (disputes, invoices, settlements...): keep a `default` branch for them.
+ * (disputes, invoices...): keep a `default` branch for them.
  */
 export type RazorpayWebhookEvent =
   | PaymentWebhookEvent
   | OrderPaidWebhookEvent
   | RefundWebhookEvent
   | SubscriptionWebhookEvent
-  | PaymentLinkWebhookEvent;
+  | PaymentLinkWebhookEvent
+  | SettlementWebhookEvent;
 
 export type RazorpayWebhookEventName = RazorpayWebhookEvent["event"];
 

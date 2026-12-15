@@ -96,6 +96,9 @@ export async function POST(request: Request) {
     case "payment.failed":
       console.log(event.payload.payment.entity.error_description);
       break;
+    case "settlement.processed":
+      await recordSettlement(event.payload.settlement.entity.id, event.payload.settlement.entity.utr);
+      break;
     case "subscription.charged":
       await extendAccess(event.payload.subscription.entity.id);
       break;
