@@ -376,3 +376,18 @@ export interface PaymentLinkListParams {
 export interface PaymentLinkCollection {
   payment_links: PaymentLink[];
 }
+
+// ---------------------------------------------------------------- settlements
+
+/** Settlement in a settlement.processed webhook. See https://razorpay.com/docs/webhooks/settlements/ */
+export interface Settlement {
+  id: string;
+  entity: "settlement";
+  amount: number;
+  status: "processed";
+  fees: number;
+  tax: number;
+  /** Unique transaction reference for matching the transfer to a bank statement. */
+  utr: string;
+  created_at: number;
+}

@@ -20,6 +20,7 @@ export {
   type RazorpayWebhookEvent,
   type RazorpayWebhookEventName,
   type RefundWebhookEvent,
+  type SettlementWebhookEvent,
   type SubscriptionWebhookEvent,
 } from "./webhooks.js";
 export {

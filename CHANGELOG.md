@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added `Settlement` and `SettlementWebhookEvent` types for `settlement.processed` webhooks.
+
 ## 0.1.0
 
 First release.
